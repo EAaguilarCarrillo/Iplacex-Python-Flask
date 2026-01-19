@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Notas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Formulario de Notas</h1>
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+    {% if resultado %}
+      <div class="result">
+        <p>Promedio: {{ resultado.promedio }}</p>
+        <p>Estado: {{ resultado.estado }}</p>
+      </div>
+    {% endif %}
+    <form method="post" class="form">
+      <label for="nota1">Nota 1:</label>
+      <input type="number" id="nota1" name="nota1" min="10" max="70" step="0.01" required>
+      <label for="nota2">Nota 2:</label>
+      <input type="number" id="nota2" name="nota2" min="10" max="70" step="0.01" required>
+      <label for="nota3">Nota 3:</label>
+      <input type="number" id="nota3" name="nota3" min="10" max="70" step="0.01" required>
+      <label for="asistencia">Asistencia (%):</label>
+      <input type="number" id="asistencia" name="asistencia" min="0" max="100" step="0.01" required>
+      <button type="submit" class="btn">Enviar</button>
+    </form>
+    <div class="back">
+      <a href="{{ url_for('index') }}">Volver al Menú</a>
+    </div>
+  </div>
+</body>
+</html>
